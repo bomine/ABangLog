@@ -1,0 +1,32 @@
+{
+  "name": "escape-records-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "hash-pin": "tsx scripts/hash-pin.ts",
+    "init-sheet": "tsx scripts/init-sheet.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "latest",
+    "date-fns": "latest",
+    "googleapis": "latest",
+    "jose": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "server-only": "^0.0.1",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

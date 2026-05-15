@@ -1,0 +1,358 @@
+:root {
+  color-scheme: dark;
+  --bg: #e9f8ff;
+  --panel: rgba(255, 255, 255, 0.58);
+  --panel-2: rgba(255, 255, 255, 0.74);
+  --line: rgba(82, 169, 216, 0.26);
+  --text: #123047;
+  --muted: #51758a;
+  --accent: #2aaeea;
+  --accent-2: #25bfa0;
+  --danger: #d94f65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(116, 218, 255, 0.58), transparent 30%),
+    radial-gradient(circle at 82% 0%, rgba(163, 255, 226, 0.42), transparent 27%),
+    radial-gradient(circle at 58% 42%, rgba(190, 203, 255, 0.34), transparent 34%),
+    linear-gradient(160deg, #ffffff 0%, #dff7ff 24%, #b6edff 48%, #e5fbff 72%, #f8fdff 100%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(16px, 4vw, 48px);
+  background: rgba(255, 255, 255, 0.68);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 34px rgba(51, 141, 190, 0.16);
+}
+
+.brand-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  width: 100%;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.hidden-admin-trigger {
+  width: 96px;
+  height: 34px;
+  flex: 0 0 96px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  opacity: 0;
+  padding: 0;
+}
+
+.hidden-admin-trigger:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.brand-row .actions {
+  width: auto;
+  margin-left: auto;
+}
+
+.shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 20px 16px 56px;
+}
+
+.button {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.64);
+}
+
+.button.primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #9ce7ff, #7dffd9);
+  color: #052137;
+  box-shadow: 0 10px 24px rgba(74, 199, 255, 0.28);
+}
+
+.button.danger {
+  color: var(--danger);
+}
+
+.stats-grid,
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.stat-card,
+.record-card,
+.filterbar,
+.dialog-panel,
+.state {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(221, 247, 255, 0.5));
+  border-radius: 8px;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 46px rgba(71, 154, 198, 0.14);
+}
+
+.stat-card {
+  padding: 16px;
+}
+
+.stat-card span,
+.meta,
+.field label,
+.empty-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.filterbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) repeat(5, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+  padding: 12px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+  padding: 10px 12px;
+  backdrop-filter: blur(12px);
+}
+
+input::placeholder {
+  color: rgba(81, 117, 138, 0.72);
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.record-card {
+  padding: 16px;
+}
+
+.record-card h2 {
+  margin: 8px 0;
+  font-size: 20px;
+}
+
+.card-top,
+.card-actions,
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(37, 191, 160, 0.12);
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.badge.fail {
+  background: rgba(217, 79, 101, 0.12);
+  color: var(--danger);
+}
+
+.review {
+  color: #1a4059;
+  line-height: 1.55;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.metric {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(82, 169, 216, 0.16);
+  border-radius: 8px;
+  padding: 9px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(120, 215, 255, 0.28), transparent 34%),
+    rgba(234, 249, 255, 0.74);
+  backdrop-filter: blur(8px);
+}
+
+.dialog-panel {
+  width: min(760px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 18px;
+}
+
+.dialog-panel.small {
+  width: min(420px, 100%);
+}
+
+.form-section {
+  margin-top: 18px;
+}
+
+.form-section h3 {
+  margin: 0 0 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.error {
+  border: 1px solid rgba(255, 142, 157, 0.42);
+  color: #8d2335;
+  background: rgba(255, 142, 157, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.state {
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.spoiler {
+  border: 1px dashed rgba(42, 174, 234, 0.56);
+  border-radius: 8px;
+  padding: 12px;
+  background: rgba(120, 215, 255, 0.16);
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: row;
+  }
+
+  .topbar .actions {
+    width: auto;
+    justify-content: flex-end;
+  }
+
+  .filterbar,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-row {
+    grid-template-columns: 1fr;
+  }
+}
